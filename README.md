@@ -1,6 +1,8 @@
 # RL_test
 
-A small reinforcement learning test: tabular Q-learning on a 4x4 GridWorld.
+Two small reinforcement learning tests. The scripts need only Python 3.
+
+## 1. Q-learning on a 4x4 GridWorld
 
 ```
 S . . .      S  start
@@ -11,10 +13,6 @@ X . . G      #  wall
 
 Every other step costs 0.01, so the agent has to find the shortest safe path.
 
-## Run
-
-The script needs only Python 3:
-
 ```
 python q_learning.py
 python q_learning.py --episodes 500 --seed 3
@@ -22,7 +20,31 @@ python q_learning.py --episodes 500 --seed 3
 
 It prints the mean reward early and late in training, the result of one greedy run, and the learned policy.
 
-## Test
+## 2. SARSA vs. Q-learning on Cliff Walking
+
+```
+. . . . . . . . . . . .
+. . . . . . . . . . . .      S  start
+. . . . . . . . . . . .      G  goal
+S C C C C C C C C C C G      C  cliff (-100, back to start)
+```
+
+Every other step costs 1. Both agents take a random action 10% of the time while training.
+
+```
+python cliff_walking.py
+```
+
+With the default settings (2000 episodes, seed 0):
+
+| Algorithm | Greedy path | Mean training reward, last 500 episodes |
+|---|---|---|
+| Q-learning | 13 steps, along the cliff edge | -48.6 |
+| SARSA | 15 steps, one row away from the edge | -19.8 |
+
+Q-learning finds the shortest path but often falls while exploring. SARSA learns a longer, safer path.
+
+## Run the tests
 
 ```
 pip install pytest
