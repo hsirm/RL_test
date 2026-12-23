@@ -1,6 +1,6 @@
 # RL_test
 
-Two small reinforcement learning tests. The scripts need only Python 3.
+Three small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -43,6 +43,24 @@ With the default settings (2000 episodes, seed 0):
 | SARSA | 15 steps, one row away from the edge | -19.8 |
 
 Q-learning finds the shortest path but often falls while exploring. SARSA learns a longer, safer path.
+
+## 3. Exploration on a multi-armed bandit
+
+Five arms pay 1 with probability 0.2, 0.35, 0.5, 0.65 and 0.8. The agent has to find the best one while losing as little reward as possible.
+
+```
+python bandit.py
+```
+
+With the default settings (200 runs of 2000 steps):
+
+| Policy | Mean regret | Best arm pulled |
+|---|---|---|
+| Greedy | 156.0 | 65% |
+| Epsilon-greedy (0.1) | 75.6 | 88% |
+| UCB1 | 106.7 | 79% |
+
+Regret is the expected reward lost compared with always pulling the best arm. Greedy often gets stuck on a worse arm because it never explores.
 
 ## Run the tests
 
