@@ -1,6 +1,6 @@
 # RL_test
 
-Three small reinforcement learning tests. The scripts need only Python 3.
+Four small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -61,6 +61,26 @@ With the default settings (200 runs of 2000 steps):
 | UCB1 | 106.7 | 79% |
 
 Regret is the expected reward lost compared with always pulling the best arm. Greedy often gets stuck on a worse arm because it never explores.
+
+## 4. Neuroscience: dopamine as a TD error
+
+A cue is followed by a reward 10 time steps later. A TD-learning agent learns to predict the reward, and its TD error stands in for the short burst of activity in dopamine neurons.
+
+```
+python dopamine_td.py
+```
+
+With the default settings (500 trials):
+
+| Condition | TD error at the cue | TD error at the reward time |
+|---|---|---|
+| Before training, reward given | 0.00 | +1.00 |
+| After training, reward given | +0.82 | 0.00 |
+| After training, reward left out | +0.82 | -1.00 |
+
+The response moves from the reward to the cue, and an expected reward that does not arrive gives a dip. This is a simplified version of the model discussed in:
+
+Schultz W, Dayan P, Montague PR (1997). A neural substrate of prediction and reward. *Science* 275(5306):1593-1599. [doi:10.1126/science.275.5306.1593](https://doi.org/10.1126/science.275.5306.1593)
 
 ## Run the tests
 
