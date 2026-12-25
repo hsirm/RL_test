@@ -1,6 +1,6 @@
 # RL_test
 
-Five small reinforcement learning tests. The scripts need only Python 3.
+Six small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -104,6 +104,37 @@ The model-free agent only cares whether it was rewarded. The model-based agent a
 Daw ND, Gershman SJ, Seymour B, Dayan P, Dolan RJ (2011). Model-based influences on humans' choices and striatal prediction errors. *Neuron* 69(6):1204-1215. [doi:10.1016/j.neuron.2011.02.027](https://doi.org/10.1016/j.neuron.2011.02.027)
 
 The agents here are simplified versions of the ones in the paper.
+
+## 6. Robustness: standard vs. action-robust Q-learning
+
+Both agents train on Cliff Walking without any disturbance. The robust agent assumes that, with probability `rho` = 0.1, an adversary picks the worst action, so it uses this value for the next state:
+
+```
+(1 - rho) * max Q(s', a) + rho * min Q(s', a)
+```
+
+Both are then tested where each move is replaced by a random one with probability `slip`, which neither has seen in training.
+
+```
+python robust_q.py
+python robust_q.py --rho 0.2
+```
+
+Mean reward over 1000 episodes, and the share of episodes without a fall (seed 0):
+
+| Slip | Standard | Robust |
+|---|---|---|
+| 0 | -13.0 (100%) | -17.0 (100%) |
+| 0.05 | -27.9 (88%) | -19.0 (99%) |
+| 0.1 | -41.4 (78%) | -21.4 (98%) |
+| 0.2 | -82.2 (60%) | -29.1 (93%) |
+| 0.3 | -133.2 (48%) | -39.3 (88%) |
+
+The robust agent takes the row farthest from the cliff. That costs 4 extra steps when nothing goes wrong and pays off as soon as there are disturbances.
+
+The adversary follows the probabilistic action-robust setting in:
+
+Tessler C, Efroni Y, Mannor S (2019). Action Robust Reinforcement Learning and Applications in Continuous Control. *ICML*, PMLR 97:6215-6224. [Link](https://proceedings.mlr.press/v97/tessler19a.html)
 
 ## Run the tests
 
