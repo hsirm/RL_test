@@ -1,6 +1,6 @@
 # RL_test
 
-Six small reinforcement learning tests. The scripts need only Python 3.
+Seven small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -135,6 +135,21 @@ The robust agent takes the row farthest from the cliff. That costs 4 extra steps
 The adversary follows the probabilistic action-robust setting in:
 
 Tessler C, Efroni Y, Mannor S (2019). Action Robust Reinforcement Learning and Applications in Continuous Control. *ICML*, PMLR 97:6215-6224. [Link](https://proceedings.mlr.press/v97/tessler19a.html)
+
+## 7. RL + neuroscience: successor representation
+
+An animal explores a track with a reward at the left end, then finds a bigger reward at the right end. The successor representation (SR) stores which places follow which, so the new reward changes its values everywhere at once. A model-free learner only updates the place where it saw the reward.
+
+```
+python successor.py
+```
+
+| Choice at the start | Model-free | SR |
+|---|---|---|
+| Before the discovery | left | left |
+| After the discovery | left | right |
+
+Background: Stachenfeld KL, Botvinick MM, Gershman SJ (2017). The hippocampus as a predictive map. *Nature Neuroscience* 20(11):1643-1653. [doi:10.1038/nn.4650](https://doi.org/10.1038/nn.4650)
 
 ## Run the tests
 
