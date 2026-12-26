@@ -1,6 +1,6 @@
 # RL_test
 
-Ten small reinforcement learning tests. The scripts need only Python 3.
+Eleven small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -203,6 +203,23 @@ Learned prediction of each cell:
 The classic cell (0.5) cannot tell the cues apart, but the spread across cells can.
 
 Background: Dabney W et al. (2020). A distributional code for value in dopamine-based reinforcement learning. *Nature* 577:671-675. [doi:10.1038/s41586-019-1924-6](https://doi.org/10.1038/s41586-019-1924-6)
+
+## 11. RL + computer vision: finding an object
+
+A bright 3x3 object is hidden in a noisy 12x12 image. The agent moves a 3x3 box one pixel at a time and decides when to stop. It sees on which side of the box the extra brightness is, computed from the pixels.
+
+```
+python object_search.py
+```
+
+On 1000 new images:
+
+| Agent | Mean overlap (IoU) | Mean number of moves |
+|---|---|---|
+| Random | 0.05 | 4.0 |
+| Trained | 0.94 | 6.5 |
+
+Background: Caicedo JC, Lazebnik S (2015). Active Object Localization with Deep Reinforcement Learning. *ICCV*, 2488-2496. [Link](https://openaccess.thecvf.com/content_iccv_2015/html/Caicedo_Active_Object_Localization_ICCV_2015_paper.html)
 
 ## Run the tests
 
