@@ -1,6 +1,6 @@
 # RL_test
 
-Seven small reinforcement learning tests. The scripts need only Python 3.
+Eight small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -150,6 +150,22 @@ python successor.py
 | After the discovery | left | right |
 
 Background: Stachenfeld KL, Botvinick MM, Gershman SJ (2017). The hippocampus as a predictive map. *Nature Neuroscience* 20(11):1643-1653. [doi:10.1038/nn.4650](https://doi.org/10.1038/nn.4650)
+
+## 8. RL + computer vision: reading digits from reward
+
+The agent sees a noisy 5x5 image of a digit (0 to 4) and names it. It is only told whether it was right, never the correct answer. A linear softmax policy is trained with REINFORCE on images with 10% flipped pixels.
+
+```
+python digit_bandit.py
+```
+
+Accuracy on 2000 new images (chance is 20%):
+
+| Flipped pixels | Agent | Best possible |
+|---|---|---|
+| 0% | 100.0% | 100.0% |
+| 10% | 98.9% | 99.0% |
+| 20% | 91.2% | 92.7% |
 
 ## Run the tests
 
