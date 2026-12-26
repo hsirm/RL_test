@@ -1,6 +1,6 @@
 # RL_test
 
-Eight small reinforcement learning tests. The scripts need only Python 3.
+Nine small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -166,6 +166,24 @@ Accuracy on 2000 new images (chance is 20%):
 | 0% | 100.0% | 100.0% |
 | 10% | 98.9% | 99.0% |
 | 20% | 91.2% | 92.7% |
+
+## 9. RL + NLP: tuning a tiny language model
+
+A bigram model is estimated from ten short sentences, then tuned with REINFORCE to write positive ones. A KL penalty with strength `beta` keeps it close to the original model.
+
+```
+python text_rl.py
+```
+
+| Model | Positive sentences | KL from the base model |
+|---|---|---|
+| Base | 31% | 0.00 |
+| Tuned, beta = 1 | 76% | 0.44 |
+| Tuned, beta = 0 | 100% | 2.54 |
+
+Without the penalty the model gets the full reward but keeps repeating a few sentences.
+
+Background: Ziegler DM et al. (2019). Fine-Tuning Language Models from Human Preferences. [arXiv:1909.08593](https://arxiv.org/abs/1909.08593)
 
 ## Run the tests
 
