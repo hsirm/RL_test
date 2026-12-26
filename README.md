@@ -1,6 +1,6 @@
 # RL_test
 
-Nine small reinforcement learning tests. The scripts need only Python 3.
+Ten small reinforcement learning tests. The scripts need only Python 3.
 
 ## 1. Q-learning on a 4x4 GridWorld
 
@@ -184,6 +184,25 @@ python text_rl.py
 Without the penalty the model gets the full reward but keeps repeating a few sentences.
 
 Background: Ziegler DM et al. (2019). Fine-Tuning Language Models from Human Preferences. [arXiv:1909.08593](https://arxiv.org/abs/1909.08593)
+
+## 10. RL + neuroscience: a distributional code for reward
+
+Each simulated dopamine cell learns from positive and negative prediction errors at different rates (`tau`). Two cues have the same mean reward of 5: "safe" pays 4 or 6, "risky" pays 0 or 10.
+
+```
+python distributional_dopamine.py
+```
+
+Learned prediction of each cell:
+
+| Cue | 0.1 | 0.3 | 0.5 | 0.7 | 0.9 |
+|---|---|---|---|---|---|
+| Safe | 4.20 | 4.61 | 5.01 | 5.41 | 5.80 |
+| Risky | 1.02 | 3.05 | 5.06 | 7.05 | 9.02 |
+
+The classic cell (0.5) cannot tell the cues apart, but the spread across cells can.
+
+Background: Dabney W et al. (2020). A distributional code for value in dopamine-based reinforcement learning. *Nature* 577:671-675. [doi:10.1038/s41586-019-1924-6](https://doi.org/10.1038/s41586-019-1924-6)
 
 ## Run the tests
 
